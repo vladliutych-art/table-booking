@@ -1,8 +1,16 @@
-from flask import Flask
+from flask import Flask, render_template
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import Session
+
+from .models import Hall
 
 app = Flask(__name__)
+engine = create_engine("sqlite:///booking.db")
 
 
 @app.get("/")
 def index():
-    return "Ресторан: бронирование столиков"
+    with Session(engine) as session:
+        halls = session.scalars(select(Hall)).all()
+        return render_template("index.html", halls=halls)
+    

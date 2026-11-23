@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Наши залы</h1>
+
+{% for hall in halls %}
+<article>
+    <header>
+        <h2>{{ hall.name }}</h2>
+        <p>{{ hall.description }}</p>
+    </header>
+    <table>
+        <thead>
+            <tr>
+                <th>Столик</th>
+                <th>Мест</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for table in hall.tables %}
+            <tr>
+                <td>№{{ table.number }}</td>
+                <td>{{ table.seats }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</article>
+{% endfor %}
+{% endblock %}
