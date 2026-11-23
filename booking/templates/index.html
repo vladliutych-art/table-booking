@@ -8,6 +8,7 @@
     <header>
         <h2>{{ hall.name }}</h2>
         <p>{{ hall.description }}</p>
+        <p>Всего мест: {{ hall.tables | sum(attribute="seats") }}</p>
     </header>
     <table>
         <thead>
