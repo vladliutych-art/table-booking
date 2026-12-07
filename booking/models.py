@@ -25,7 +25,10 @@ class Hall:
     name: Mapped[str] = mapped_column(String(100))
     description: Mapped[str] = mapped_column(default="")
     tables: Mapped[list["DiningTable"]] = relationship(
-        back_populates="hall", default_factory=list, repr=False
+        back_populates="hall",
+        order_by="DiningTable.number",
+        default_factory=list,
+        repr=False,
     )
 
 

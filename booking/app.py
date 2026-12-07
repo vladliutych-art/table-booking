@@ -11,6 +11,5 @@ engine = create_engine("sqlite:///booking.db")
 @app.get("/")
 def index():
     with Session(engine) as session:
-        halls = session.scalars(select(Hall)).all()
+        halls = session.scalars(select(Hall).order_by(Hall.id)).all()
         return render_template("index.html", halls=halls)
-    
